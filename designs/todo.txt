@@ -1,3 +1,5 @@
 todo
 - automated tests for whole flow with ai
 - more styling
+- CI/CD: run automated tests on every push/PR (type-check, eslint, oxlint, vitest, build; e2e once added)
+- tech review checks: address open findings in designs/2026-12-27-tech-review.md (vue rc pin + npm audit, CSP/HSTS headers, per-page og prerender, npm outdated, bootstrap css trim, day page webp)
