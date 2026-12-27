@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, ref, watch } from 'vue'
-import winnersImage from '@/assets/images/winners.jpeg'
+import winnersImage from '@/assets/images/winners.jpeg?w=800&format=webp'
+import winnersImageFull from '@/assets/images/winners.jpeg?w=1200&format=webp'
 import {
   LOTTERY_FLYER_CLOSE_LABEL,
   LOTTERY_FLYER_ZOOM_HINT,
@@ -38,8 +39,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           class="img-fluid rounded lottery-hero__flyer"
           :src="winnersImage"
           :alt="LOTTERY_WINNERS_ALT"
-          width="1261"
-          height="691"
+          width="800"
+          height="438"
           fetchpriority="high"
           loading="eager"
         />
@@ -62,7 +63,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       >
         <img
           class="lottery-hero__lightbox-image"
-          :src="winnersImage"
+          :src="winnersImageFull"
           :alt="LOTTERY_WINNERS_ALT"
           @click.stop
         />
