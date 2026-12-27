@@ -2,24 +2,24 @@
 import { onMounted } from 'vue'
 import wedanceLogo from '@/assets/images/wedance-logo.png'
 import EventScheduleCard from '@/components/EventScheduleCard.vue'
+import ArchiveBanner from '@/components/ArchiveBanner.vue'
 import {
   EVENTS_SCHEDULE_BACK_LABEL,
   EVENTS_SCHEDULE_HEADING,
   EVENTS_SCHEDULE_INTRO,
-  EVENTS_SCHEDULE_PAGE_TITLE,
   UPCOMING_EVENTS,
 } from '@/constants/eventsSchedule'
 import { ANALYTICS_EVENTS } from '@/constants/analyticsEvents'
 import { trackEvent } from '@/utils/analytics'
 
 onMounted(() => {
-  document.title = EVENTS_SCHEDULE_PAGE_TITLE
   trackEvent(ANALYTICS_EVENTS.VIEW_EVENTS_SCHEDULE)
 })
 </script>
 
 <template>
   <div class="events-schedule-view min-vh-100 d-flex flex-column">
+    <ArchiveBanner />
     <main class="flex-grow-1 py-5 px-3">
       <div class="container">
         <div class="text-center pt-2 pb-4">
@@ -40,7 +40,7 @@ onMounted(() => {
         </div>
 
         <div class="text-center mt-5">
-          <router-link to="/" class="btn btn-outline-success">{{
+          <router-link :to="{ name: 'home' }" class="btn btn-outline-success">{{
             EVENTS_SCHEDULE_BACK_LABEL
           }}</router-link>
         </div>

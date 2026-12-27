@@ -1,12 +1,6 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
 import wedanceLogo from '@/assets/images/wedance-logo.png'
-
-const HOME_PAGE_TITLE = 'Wedance'
-
-onMounted(() => {
-  document.title = HOME_PAGE_TITLE
-})
+import { HOME_ARCHIVE_HEADING, HOME_ARCHIVE_LINKS } from '@/constants/home'
 </script>
 
 <template>
@@ -14,10 +8,25 @@ onMounted(() => {
     <main
       class="flex-grow-1 d-flex flex-column justify-content-center align-items-center text-center px-3"
     >
-      <img class="img-fluid home-view__logo" :src="wedanceLogo" alt="Wedance" />
-      <router-link to="/programacao" class="btn btn-success btn-lg mt-4"
-        >Próximos eventos</router-link
-      >
+      <img
+        class="img-fluid home-view__logo"
+        :src="wedanceLogo"
+        alt="Wedance"
+        width="419"
+        height="152"
+      />
+      <nav class="mt-5" :aria-label="HOME_ARCHIVE_HEADING">
+        <h2 class="h6 text-muted text-uppercase mb-3">{{ HOME_ARCHIVE_HEADING }}</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <router-link
+            v-for="link in HOME_ARCHIVE_LINKS"
+            :key="link.name"
+            :to="{ name: link.name }"
+            class="btn btn-success btn-sm"
+            >{{ link.label }}</router-link
+          >
+        </div>
+      </nav>
     </main>
 
     <footer class="mt-auto">

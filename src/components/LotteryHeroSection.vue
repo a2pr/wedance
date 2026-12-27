@@ -1,14 +1,25 @@
 <script setup lang="ts">
 import { onUnmounted, ref, watch } from 'vue'
+import lotteryFlyerImage from '@/assets/images/hero-banner.jpeg?w=800&format=webp'
+import lotteryFlyerImageFull from '@/assets/images/hero-banner.jpeg?w=1200&format=webp'
 import winnersImage from '@/assets/images/winners.jpeg?w=800&format=webp'
 import winnersImageFull from '@/assets/images/winners.jpeg?w=1200&format=webp'
 import {
+  LOTTERY_FLYER_ALT,
   LOTTERY_FLYER_CLOSE_LABEL,
   LOTTERY_FLYER_ZOOM_HINT,
   LOTTERY_WINNERS_ALT,
   LOTTERY_WINNERS_HEADING,
   LOTTERY_WINNERS_THANKS,
 } from '@/constants/lotteryUi'
+
+const props = defineProps<{
+  winners: boolean
+}>()
+
+const imageSrc = props.winners ? winnersImage : lotteryFlyerImage
+const imageSrcFull = props.winners ? winnersImageFull : lotteryFlyerImageFull
+const imageAlt = props.winners ? LOTTERY_WINNERS_ALT : LOTTERY_FLYER_ALT
 
 const isZoomed = ref(false)
 
@@ -27,20 +38,21 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 <template>
   <section class="py-4 px-3">
     <div class="container d-flex flex-column align-items-center">
-      <h1 class="text-center mb-4">{{ LOTTERY_WINNERS_HEADING }}</h1>
+      <h1 v-if="winners" class="text-center mb-4">{{ LOTTERY_WINNERS_HEADING }}</h1>
 
       <button
         type="button"
         class="lottery-hero__trigger"
+        :class="{ 'lottery-hero__trigger--flyer': !winners }"
         :aria-label="LOTTERY_FLYER_ZOOM_HINT"
         @click="isZoomed = true"
       >
         <img
           class="img-fluid rounded lottery-hero__flyer"
-          :src="winnersImage"
-          :alt="LOTTERY_WINNERS_ALT"
+          :src="imageSrc"
+          :alt="imageAlt"
           width="800"
-          height="438"
+          :height="winners ? 438 : 1000"
           fetchpriority="high"
           loading="eager"
         />
@@ -49,7 +61,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         >
       </button>
 
-      <p class="text-center fw-semibold mt-4 mb-0">{{ LOTTERY_WINNERS_THANKS }}</p>
+      <p v-if="winners" class="text-center fw-semibold mt-4 mb-0">{{ LOTTERY_WINNERS_THANKS }}</p>
     </div>
 
     <template v-if="isZoomed">
@@ -58,13 +70,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         class="modal d-block lottery-hero__lightbox"
         role="dialog"
         aria-modal="true"
-        :aria-label="LOTTERY_WINNERS_ALT"
+        :aria-label="imageAlt"
         @click="isZoomed = false"
       >
         <img
           class="lottery-hero__lightbox-image"
-          :src="winnersImageFull"
-          :alt="LOTTERY_WINNERS_ALT"
+          :src="imageSrcFull"
+          :alt="imageAlt"
           @click.stop
         />
         <button
@@ -92,6 +104,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
   border: none;
   background: none;
   cursor: zoom-in;
+}
+
+.lottery-hero__trigger--flyer {
+  width: min(100%, 560px);
 }
 
 .lottery-hero__zoom-hint {
