@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import WelcomeSection from '@/components/WelcomeSection.vue'
 import ScheduleSection from '@/components/ScheduleSection.vue'
 import RegistrationForm from '@/components/RegistrationForm.vue'
+import ArchiveBanner from '@/components/ArchiveBanner.vue'
 import { ANALYTICS_EVENTS } from '@/constants/analyticsEvents'
 import { trackEvent } from '@/utils/analytics'
 
@@ -63,6 +64,7 @@ onBeforeUnmount(() => {
 
 <template>
   <main ref="dayViewEl" class="day-view">
+    <ArchiveBanner class="sticky-top" />
     <div :ref="(el) => setSectionRef(el as Element | null, 0)" class="day-view__section">
       <WelcomeSection />
     </div>

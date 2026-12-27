@@ -9,6 +9,7 @@ import LotterySellerPicker from '@/components/LotterySellerPicker.vue'
 import LotteryPaymentSection from '@/components/LotteryPaymentSection.vue'
 import ConfirmModal from '@/components/ConfirmModal.vue'
 import SectionScrollIndicator from '@/components/SectionScrollIndicator.vue'
+import ArchiveBanner from '@/components/ArchiveBanner.vue'
 import { evaluateLotteryTickets } from '@/constants/lotteryTickets'
 import { formatPriceBRL } from '@/constants/formOptions'
 import { OTHER_SELLER_ID, resolveSellerName } from '@/constants/lotterySellers'
@@ -20,7 +21,6 @@ import {
   LOTTERY_IDLE_PROMPT_DELAY_MS,
   LOTTERY_IDLE_PROMPT_MESSAGE,
   LOTTERY_IDLE_PROMPT_TITLE,
-  LOTTERY_PAGE_TITLE,
   LOTTERY_SECTION_IDS,
   LOTTERY_NAV_GROUPS,
   LOTTERY_SECTION_NAV_LABEL,
@@ -30,6 +30,10 @@ import { trackEvent } from '@/utils/analytics'
 
 /* Fires when a section reaches the middle band of the viewport, at any section height. */
 const SECTION_VISIBILITY_ROOT_MARGIN = '-25% 0px -25% 0px'
+
+const props = defineProps<{
+  salesOpen: boolean
+}>()
 
 const route = useRoute()
 const prefill = parseLotteryPrefill(route.query)
@@ -125,7 +129,7 @@ function clearIdleTimer(): void {
 
 function startIdleTimer(): void {
   clearIdleTimer()
-  if (hasShownIdlePrompt) return
+  if (hasShownIdlePrompt || !props.salesOpen) return
   idleTimeout = setTimeout(() => {
     if (hasShownIdlePrompt || paidTickets.value > 0) return
     hasShownIdlePrompt = true
@@ -194,8 +198,6 @@ function trackInitialPaymentInstructions(): void {
 }
 
 onMounted(() => {
-  document.title = LOTTERY_PAGE_TITLE
-
   trackPrefill()
   trackInitialPaymentInstructions()
 
@@ -236,30 +238,25 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="lottery-view">
+    <ArchiveBanner />
+
     <div :ref="(el) => setSectionRef(el as Element | null, 0)">
-      <LotteryHeroSection />
+      <LotteryHeroSection :winners="!salesOpen" />
     </div>
 
-    <!--
-    <div :ref="(el) => setSectionRef(el as Element | null, 1)">
+    <div v-if="salesOpen" :ref="(el) => setSectionRef(el as Element | null, 1)">
       <LotteryPrizesSection />
     </div>
-    -->
 
-    <!--
-    <div :ref="(el) => setSectionRef(el as Element | null, 2)">
+    <div v-if="salesOpen" :ref="(el) => setSectionRef(el as Element | null, 2)">
       <LotteryPromotionSection />
     </div>
-    -->
 
-    <!--
-    <div :ref="(el) => setSectionRef(el as Element | null, 3)">
+    <div v-if="salesOpen" :ref="(el) => setSectionRef(el as Element | null, 3)">
       <LotteryTicketPicker v-model="paidTickets" />
     </div>
-    -->
 
-    <!--
-    <div v-if="hasTickets" :ref="(el) => setSectionRef(el as Element | null, 4)">
+    <div v-if="salesOpen && hasTickets" :ref="(el) => setSectionRef(el as Element | null, 4)">
       <LotterySellerPicker
         :seller-id="selectedSellerId"
         :custom-name="customSellerName"
@@ -267,10 +264,8 @@ onBeforeUnmount(() => {
         @update:custom-name="customSellerName = $event"
       />
     </div>
-    -->
 
-    <!--
-    <div v-if="paymentContext" :ref="(el) => setSectionRef(el as Element | null, 5)">
+    <div v-if="salesOpen && paymentContext" :ref="(el) => setSectionRef(el as Element | null, 5)">
       <LotteryPaymentSection
         :evaluation="paymentContext.evaluation"
         :price-display="paymentContext.priceDisplay"
@@ -278,7 +273,6 @@ onBeforeUnmount(() => {
         :seller-name="paymentContext.sellerName"
       />
     </div>
-    -->
 
     <footer class="mt-auto">
       <p class="text-center text-muted small py-4 mb-0">
@@ -295,6 +289,7 @@ onBeforeUnmount(() => {
     </footer>
 
     <SectionScrollIndicator
+      v-if="salesOpen"
       :sections="navGroups"
       :active-index="activeNavIndex"
       :nav-label="LOTTERY_SECTION_NAV_LABEL"

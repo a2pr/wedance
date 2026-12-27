@@ -6,6 +6,11 @@ declare module '*&format=webp' {
   export default src
 }
 
+declare module '*&as=srcset' {
+  const srcset: string
+  export default srcset
+}
+
 interface ImportMetaEnv {
   readonly VITE_PIX_COPY_PASTE_CODE: string
   readonly VITE_WHATSAPP_PHONE_NUMBER: string

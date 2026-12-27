@@ -14,3 +14,5 @@ export const WHATSAPP_LOTTERY_MESSAGE_PREFIX = 'Já paguei minha rifa'
 export function buildLotteryPaymentMessage(suffix: string, comprovanteLine: string): string {
   return `${WHATSAPP_LOTTERY_MESSAGE_PREFIX} — ${suffix}!\n${comprovanteLine}`
 }
+
+export const WHATSAPP_HOME_MESSAGE = 'Olá! Vim pelo site da Wedance e quero saber mais sobre as aulas e eventos.'

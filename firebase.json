@@ -6,6 +6,18 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/blo",
+        "destination": "/archived/2026/lottery",
+        "type": 301
+      },
+      {
+        "source": "/programacao",
+        "destination": "/archived/2026/events",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "**",
@@ -13,6 +25,15 @@
       }
     ],
     "headers": [
+      {
+        "source": "/archived/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
       {
         "source": "/assets/**",
         "headers": [
