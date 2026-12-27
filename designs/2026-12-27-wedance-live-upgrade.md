@@ -2,7 +2,7 @@
 
 Notion: https://app.notion.com/p/441d92dfb62981be9745e7216fcd301f
 Budget: 5 h.
-Status: **Phases 0-3 done and committed (`3ab909f`, `2ffd1eb`). Waiting on Phase 4: deploy (human), then the post-deploy checks.**
+Status: **Closed 2026-12-27.** Shipped to https://wedance.live and verified in production (see "Phase 4 production verification"). Notion Results are tracked outside this project.
 
 ## Goal
 
@@ -230,3 +230,39 @@ The gallery imports the raw JPGs directly with `?w=400;800&format=webp&as=srcset
   - `tsconfig.vitest.json` no longer sets `"lib": []`.
   - The tech review and the collage doc were updated to match.
 - **Decisions (2026-12-27):** the banner keeps its placeholder text. The home WhatsApp message and image alts stay as built. Photo rights are not tracked here.
+
+## Phase 4 production verification (2026-12-27)
+
+**Redirects (curl):**
+- `/blo?seller=x&ticket=2` gives a 301 to `/archived/2026/lottery?seller=x&ticket=2`, so the query survives.
+- `/blo` gives a 301 to `/archived/2026/lottery`.
+- `/programacao` gives a 301 to `/archived/2026/events`.
+
+**Headers:**
+- All 4 `/archived/2026/*` pages send `x-robots-tag: noindex`. `/` does not.
+- `/index.html` sends `no-cache`.
+
+**Static files:**
+- `sitemap.xml` lists only `/`. `robots.txt` has `Allow: /` and the Sitemap line.
+- `og-image.jpg` (1200×630, 129 KB) and the legacy `og-image.png` both return 200.
+
+**Static meta on `/`:**
+- The title is `Wedance` and the canonical is `https://wedance.live/`.
+- All `og:*` and `twitter:*` tags point to `og-image.jpg`.
+- The Organization JSON-LD parses.
+
+**Browser checks (playwright-cli, 390×844 and 1920×940):**
+- Every route lands correctly, with the right title, canonical, robots meta and banner.
+- `/blo?seller=samara&ticket=2` is pre-filled (samara, 2) on the sales page. `/blo?ticket=2#x` keeps the hash.
+- At 1920×940, the home logo and icons end at 792 and 770 px.
+- There are 0 broken gallery images and 0 console errors.
+
+**Lighthouse (production):**
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` mobile | 100 | 100 | 100 | 100 | 1.7 s | 0 | 50 ms |
+| `/` desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms |
+| `/archived/2026/lottery` mobile | 99 | 100 | 100 | 69 (noindex, intended) | 1.3 s | 0 | 110 ms |
+
+The September baseline for `/blo` was Perf 59, LCP 4.5 s and CLS 0.512.

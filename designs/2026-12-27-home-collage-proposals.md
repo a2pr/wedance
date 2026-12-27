@@ -1,6 +1,6 @@
 # Home page collage: 3 proposals
 
-> **Status (2026-12-27):** Proposal D was chosen and is built (see `designs/2026-12-27-wedance-live-upgrade.md`, "Phase 2 home build"). The mockups for A–C predate two changes:
+> **Status: Closed 2026-12-27.** Proposal D was chosen and is built (see `designs/2026-12-27-wedance-live-upgrade.md`, "Phase 2 home build"). The mockups for A–C predate two changes:
 > - The "Próximos eventos" button was removed.
 > - The archive links changed from `btn-outline-success` to `btn-success` for contrast.
 >
@@ -57,7 +57,7 @@ EXIF orientation is 1 or missing on all files, so nothing needs to be rotated.
 - **Too small:** `IMG-20261107-WA0115.jpg` (1600 px, WhatsApp-compressed) is fine for tiles up to 800 px but not for a full-bleed hero.
 - **Heavy sources:** the two `_v2` photos are 4000 px and 4.5 MB / 8.5 MB. The build output is fine (imagetools resizes), but the repo grows. Downscale the sources to a 2000 px long edge before committing.
 - **Machine note:** the local `/usr/local/bin/magick` build has no JPEG, PNG or HEIC delegates, and `heif-convert` is not installed. For these mockups HEIC was decoded with `pillow-heif`, installed only in the scratchpad.
-- **Open question for the Human:** the `_v2` photos look like they come from the event photographer. Confirm usage rights and whether a photo credit is needed.
+- **Photo rights (closed 2026-12-27):** the `_v2` photos look like the event photographer's work. The Human chose not to track usage rights or credit in this project.
 
 **Use (7):** `0022`, `0043`, `WA0115`, `IMG_2817`, `IMG_2873`, `IMG_2936`, `IMG_2970`. **Optional:** `IMG_2903` (filler), `IMG_2970.MP4` (one video tile). **Skip:** `20261106_124651`, and the other four clips.
 

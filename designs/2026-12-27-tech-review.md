@@ -1,5 +1,7 @@
 # wedance.live tech review and SEO check (Phase 3)
 
+Status: **Closed 2026-12-27.** The fix-now items and the tests are done (see the Update section). The remaining findings are tracked outside this project.
+
 Parent design: `designs/2026-12-27-wedance-live-upgrade.md` (Phase 3, report only). No source files were changed.
 
 
