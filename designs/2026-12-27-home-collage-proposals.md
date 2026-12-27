@@ -1,5 +1,12 @@
 # Home page collage: 3 proposals
 
+> **Status (2026-12-27):** Proposal D was chosen and is built (see `designs/2026-12-27-wedance-live-upgrade.md`, "Phase 2 home build"). The mockups for A–C predate two changes:
+> - The "Próximos eventos" button was removed.
+> - The archive links changed from `btn-outline-success` to `btn-success` for contrast.
+>
+> The Instagram URL lives in `src/constants/social.ts` as `INSTAGRAM_URL`.
+
+
 Phase 2 of [2026-12-27-wedance-live-upgrade.md](2026-12-27-wedance-live-upgrade.md). The Human asked for a home page that is a **collage of the new photos**, shown as mockups, not code.
 
 Mockups: `designs/references/2027-home/proposals/`. Every mockup was rendered with the real photos, real Bootstrap 5 CSS, `src/assets/base.css` (dark theme, brand green) and `wedance-logo.png`, then captured with playwright-cli at 390 px and 1280 px wide.
@@ -8,7 +15,7 @@ Placeholder text in the mockups, to confirm before implementation:
 - "Brasil Latin Open 2026" (subtitle)
 - "Nossa temporada 2026" (C section title)
 - The polaroid captions in B ("No palco", "Dança a dois", "1º lugar!", "Time completo", "Equipe Wedance", "Os troféus", "Com a bandeira")
-- "Siga no Instagram" / "Fale no WhatsApp". **The Wedance Instagram URL is not in the repo yet.** WhatsApp can reuse `buildWhatsAppLink` from `src/constants/whatsapp.ts`.
+- "Siga no Instagram" / "Fale no WhatsApp". The Instagram URL is `INSTAGRAM_URL` in `src/constants/social.ts`. WhatsApp can reuse `buildWhatsAppLink` from `src/constants/whatsapp.ts`.
 
 ## 1. Asset inventory
 
@@ -188,7 +195,7 @@ ffmpeg -ss 0 -i home-trophy.mp4 -frames:v 1 -q:v 3 home-trophy-poster.jpg   # th
 Then:
 - Remove the unused originals from the commit: both `.HEIC` files, the four skipped clips, the raw `IMG_2970.MP4`, and `20261106_124651.jpg`. Short descriptive names, as above, also help the `alt` text constants.
 - Add `declare module '*&as=srcset'` to `env.d.ts`, as Phase 2 already plans.
-- Put the alt texts, captions and the Instagram URL in `src/constants/home.ts` (pt-BR).
+- Put the alt texts, captions and the Instagram URL in `src/constants/social.ts` (pt-BR).
 
 ## Reproducing the mockups
 

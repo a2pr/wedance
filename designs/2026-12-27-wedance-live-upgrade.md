@@ -2,7 +2,7 @@
 
 Notion: https://app.notion.com/p/441d92dfb62981be9745e7216fcd301f
 Budget: 5 h.
-Status: **design approved 2026-12-27.** Phases 1-3 are being implemented. Phase 4 (ship) is human-only.
+Status: **Phases 0-3 done and committed (`3ab909f`, `2ffd1eb`). Waiting on Phase 4: deploy (human), then the post-deploy checks.**
 
 ## Goal
 
@@ -223,3 +223,10 @@ The gallery imports the raw JPGs directly with `?w=400;800&format=webp&as=srcset
   - The video poster is now built at `w=400`, down from 480, to match the tile size.
   - The hero is capped at `calc(100svh - 120px)` (about 72 px of gallery visible after the section padding), so the gallery peeks in at the bottom of the first screen.
   - There is a new `public/og-image.jpg`: 1200×630, 129 KB, cropped from the crowd photo with the logo. It replaces `og-image.png` (1092×1265, 1.15 MB) in the `og:image` and `twitter:image` tags, with `og:image:width` and `og:image:height` updated. `og-image.png` stays in `public/` so previews that are already cached don't break.
+- **Tests and cleanup (2026-12-27):**
+  - Added 16 vitest specs: `src/constants/__tests__/lotteryQueryParams.spec.ts` and `src/router/__tests__/index.spec.ts`.
+  - The seller-link rule moved from `beforeEnter` to a global `router.beforeEach`, because the spec showed that `beforeEnter` is skipped on query-only changes.
+  - `<RouterView :key="$route.name" />` in `src/App.vue` remounts `LotteryView` between the winners and sales pages.
+  - `tsconfig.vitest.json` no longer sets `"lib": []`.
+  - The tech review and the collage doc were updated to match.
+- **Decisions (2026-12-27):** the banner keeps its placeholder text. The home WhatsApp message and image alts stay as built. Photo rights are not tracked here.

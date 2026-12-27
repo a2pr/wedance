@@ -2,6 +2,29 @@
 
 Parent design: `designs/2026-12-27-wedance-live-upgrade.md` (Phase 3, report only). No source files were changed.
 
+
+## Update after the follow-up fixes and the home build (2026-12-27)
+
+This report is a snapshot taken before the follow-up fixes and the Proposal D home build. Current state:
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` mobile (Proposal D) | 98 | 100 | 100 | 100 | 2.3 s | 0 | 50 ms |
+| `/` desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 | 0 ms |
+| `/archived/2026/lottery` mobile | 99 | 100 | 100 | 69 | 1.7 s | 0 | 100 ms |
+
+- The archived lottery page's SEO score of 69 is expected: `is-crawlable` fails because `/archived/**` is intentionally `noindex`.
+- The 3 "fix now" a11y items are done, and A11y is now 100.
+- The sitemap now lists only `/`. Archived pages are `noindex` through the `X-Robots-Tag` header and the router's robots meta.
+- **Tests are done.** There are 16 specs, all passing:
+  - `src/constants/__tests__/lotteryQueryParams.spec.ts` covers `parseLotteryPrefill`.
+  - `src/router/__tests__/index.spec.ts` covers the legacy `/blo` links, the redirects, and the title, canonical and robots meta.
+- Run them once with `npm run test:unit -- --run`.
+- The router spec found a real bug: the seller-link rule was a `beforeEnter` on `lottery`, which vue-router skips when only the query changes on the same route. It is now a global `router.beforeEach`.
+- Enabling the specs needed one config change: `tsconfig.vitest.json` dropped its empty `"lib": []` override, which hid ES2022 (`Array.prototype.at`) from code under test.
+- The shared `LotteryView` is now keyed by route name (`<RouterView :key="$route.name" />` in `src/App.vue`), so switching in-app between the winners and sales pages remounts it with the correct hero.
+- **Still open as Notion tasks:** the Vue `rc` pin, `npm audit`, CSP/HSTS, `npm outdated`, prerendering for per-page OG tags, trimming Bootstrap CSS, and the Day page's unconverted images.
+
 ## Source
 
 - Branch `upgrade-site` at `3a9b38f`, with Phases 1 and 2 uncommitted in the working tree.
@@ -168,11 +191,11 @@ Proposed block for `"source": "**"`, starting as `Content-Security-Policy-Report
 | `vue: "rc"` plus 13 `rc` overrides: installed 3.6.0-rc.2, the tag has moved to rc.21, stable is 3.5.48. Installs are non-reproducible and a release candidate runs in prod. | High | 30-60 min (pin, remove overrides, regression click-through) | Notion task |
 | `npm audit`: 4 high (Vue SSR XSS, nanoid, source-map-js). None reach the client bundle. | Medium | Under 5 min for `npm audit fix`; the Vue one goes with the pin | Notion task (bundle with the pin) |
 | No CSP, HSTS, nosniff, Referrer-Policy or Permissions-Policy | Medium | About 1 h (Report-Only first, then enforce) | Notion task |
-| Zero vitest specs; the `/blo` seller-link rule has no regression guard | Medium | About 1 h for the first 2 specs | Notion task |
+| Zero vitest specs; the `/blo` seller-link rule has no regression guard | Medium | About 1 h for the first 2 specs | **Done**: 16 specs (see Update) |
 | Static og tags are the same on every URL, so link previews are always "Wedance" / `/` | Medium (the WhatsApp seller links are the main traffic) | Half a day to a day (prerender or SSG) | Notion task |
-| `ArchiveBanner` link: contrast 1.77:1 with the surrounding text, and no underline (a11y 95) | Low | Under 5 min (`text-decoration-underline`, or `link-light` / `link-underline`) | fix now (<15 min) |
-| Home "Arquivo 2026" buttons `btn-outline-success`: 4.36:1 on #0a0a0a | Low | Under 5 min (a lighter outline variant or `btn-success`) | fix now (<15 min) |
-| Home logo `<img>` has no `width`/`height` | Low | Under 5 min | fix now (<15 min) |
+| `ArchiveBanner` link: contrast 1.77:1 with the surrounding text, and no underline (a11y 95) | Low | Under 5 min (`text-decoration-underline`, or `link-light` / `link-underline`) | **Done** |
+| Home "Arquivo 2026" buttons `btn-outline-success`: 4.36:1 on #0a0a0a | Low | Under 5 min (a lighter outline variant or `btn-success`) | **Done** |
+| Home logo `<img>` has no `width`/`height` | Low | Under 5 min | **Done** |
 | `npm outdated`: 23 packages, including majors for TS 7, vitest 5 and jsdom 31; oxlint is 25 minors behind | Low | 1-2 h | Notion task |
 | Full Bootstrap CSS (231 KB) blocks render and is about 29 KiB unused | Low (Perf is already 99-100) | 2-4 h (Sass partial imports or PurgeCSS) | Notion task |
 | Archived Day page PNG/JPEG assets (about 1.7 MB) are outside the WebP pipeline | Low (archived page) | About 30 min | Notion task |

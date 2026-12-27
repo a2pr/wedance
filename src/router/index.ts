@@ -31,11 +31,6 @@ const router = createRouter({
       component: () => import('../views/LotteryView.vue'),
       props: { salesOpen: false },
       meta: { title: LOTTERY_PAGE_TITLE, canonical: '/archived/2026/lottery', noindex: true },
-      beforeEnter: (to) => {
-        if (LOTTERY_SELLER_QUERY_PARAM in to.query || LOTTERY_TICKET_QUERY_PARAM in to.query) {
-          return { name: 'lottery-sales', query: to.query, hash: to.hash }
-        }
-      },
     },
     {
       path: '/archived/2026/lottery/sales',
@@ -77,6 +72,15 @@ const router = createRouter({
       redirect: '/',
     },
   ],
+})
+
+router.beforeEach((to) => {
+  if (
+    to.name === 'lottery' &&
+    (LOTTERY_SELLER_QUERY_PARAM in to.query || LOTTERY_TICKET_QUERY_PARAM in to.query)
+  ) {
+    return { name: 'lottery-sales', query: to.query, hash: to.hash }
+  }
 })
 
 router.afterEach((to, _from, failure) => {
