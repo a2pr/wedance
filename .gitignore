@@ -142,3 +142,9 @@ __screenshots__/
 /.claude/skills/xcode-project-setup/
 /.firebase/hosting.ZGlzdA.cache
 /skills-lock.json
+.playwright-cli
+.ori
+.claude/skills/firebase-*
+.claude/skills/xcode-*
+.claude/skills/extension-*
+settings-ori.local.json
